@@ -7,7 +7,7 @@
 
   <br />
 
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=C8FF47&center=true&vCenter=true&width=900&height=45&duration=3200&lines=Building+full-stack+products;Angular+%2B+Strapi+at+production+scale;NestSyncFlow+%E2%80%A2+UVE+%C3%97+SystemaWeb;DevOps+delivery+%E2%80%A2+Frontend+mentoring" alt="Building full-stack products" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=C8FF47&center=true&vCenter=true&width=900&height=45&duration=3200&lines=Building+full-stack+products;Angular+%2B+Strapi+at+production+scale;Shopify+apps+%E2%80%A2+Browser+extensions;DevOps+delivery+%E2%80%A2+Frontend+mentoring" alt="Building full-stack products" />
 
   <br />
 
@@ -29,7 +29,9 @@
 
 I’m a **Full-Stack Developer at Industria Technology** based in Sofia, Bulgaria.
 
-I work at an advanced level with **Angular and Strapi**, connecting frontend interfaces, content architecture, and full-stack delivery. My role also extends into **DevOps workflows** and **coordinating and mentoring frontend developers**.
+My professional work includes **Angular, TypeScript and Strapi**, production frontend development, API and CMS integrations, and DevOps workflows. I also help coordinate frontend work and support other developers.
+
+Outside my professional work, I build independent products using **React, Node.js, PostgreSQL, Prisma and Shopify Admin GraphQL**.
 
 Before engineering, I worked as a business analyst intern. That experience still shapes how I translate product needs into maintainable systems and keep technical decisions connected to real users.
 
@@ -72,6 +74,11 @@ Before engineering, I worked as a business analyst intern. That experience still
 
 <img src="https://cdn.jsdelivr.net/gh/Alexdim06/Alexdim06@dfb64ebbc7313b5bfec09e518d961d6ec79013a9/assets/readme-wave.svg" width="100%" alt="" />
 
+### Shopify app projects
+
+- **PackTune** — order packing recommendations, package selection and 3D packing previews; built with Shopify APIs, React Router, Node.js and Prisma.
+- **SkuHalo** — read-only product catalog auditing, including missing content and image metadata checks; built with Shopify Admin GraphQL, PostgreSQL, background jobs and webhooks.
+
 ## `03 / Technology`
 
 <div align="center">
@@ -86,6 +93,9 @@ Before engineering, I worked as a business analyst intern. That experience still
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-111513?style=for-the-badge&logo=postgresql&logoColor=C8FF47)
 ![Docker](https://img.shields.io/badge/Docker-111513?style=for-the-badge&logo=docker&logoColor=C8FF47)
 ![Git](https://img.shields.io/badge/Git-111513?style=for-the-badge&logo=git&logoColor=C8FF47)
+![Shopify](https://img.shields.io/badge/Shopify-111513?style=for-the-badge&logo=shopify&logoColor=C8FF47)
+![GraphQL](https://img.shields.io/badge/GraphQL-111513?style=for-the-badge&logo=graphql&logoColor=C8FF47)
+![Prisma](https://img.shields.io/badge/Prisma-111513?style=for-the-badge&logo=prisma&logoColor=C8FF47)
 
 </div>
 
@@ -112,5 +122,4 @@ LEARNING       curiosity ─── experiment ─── improve ─── repeat
   </a>
   <br /><br />
   <img src="https://img.shields.io/badge/Sofia%2C%20Bulgaria-111513?style=for-the-badge&logo=googlemaps&logoColor=C8FF47" alt="Sofia, Bulgaria" />
-  <img src="https://img.shields.io/badge/Available-C8FF47?style=for-the-badge&logo=handshake&logoColor=10130C" alt="Available" />
 </div>
