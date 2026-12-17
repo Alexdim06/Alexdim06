@@ -67,9 +67,9 @@ def main():
     styles = {
         'name': ParagraphStyle('name',fontName='Helvetica-Bold',fontSize=22,leading=26,spaceAfter=3,textColor=ink),
         'role': ParagraphStyle('role',fontName='Helvetica',fontSize=11.2,leading=15,spaceAfter=5,textColor=green),
-        'body': ParagraphStyle('body',fontName='Helvetica',fontSize=9,leading=12,spaceAfter=4,textColor=ink),
+        'body': ParagraphStyle('body',fontName='Helvetica',fontSize=8.8,leading=11.4,spaceAfter=3,textColor=ink),
         'small': ParagraphStyle('small',fontName='Helvetica',fontSize=8.3,leading=11,spaceAfter=3,textColor=ink),
-        'section': ParagraphStyle('section',fontName='Helvetica-Bold',fontSize=10,leading=13,spaceBefore=7,spaceAfter=4,textColor=green),
+        'section': ParagraphStyle('section',fontName='Helvetica-Bold',fontSize=10,leading=13,spaceBefore=5,spaceAfter=3,textColor=green),
     }
     story = []
     def p(text, style='body'): return Paragraph(text,styles[style])
@@ -80,7 +80,7 @@ def main():
     add(clean(cv.one('p','resume-role').text()),'role')
     contacts = sections['Contact']
     email = next(a.attrs['href'][7:] for a in contacts.all('a') if a.attrs.get('href','').startswith('mailto:'))
-    add(f'{clean(contacts.one("span","resume-contact-value").text())} | {clean(email)} | Remote: 15-30 hours/week')
+    add(f'{clean(contacts.one("span","resume-contact-value").text())} | {clean(email)} | Remote, EU (CET)')
     for label in ['Portfolio','GitHub','LinkedIn']:
         li = next(li for li in contacts.all('li') if li.one('span').text()==label)
         add(f'{label}: {link(li.one("a").attrs["href"])}','small')
@@ -100,7 +100,7 @@ def main():
     heading('Selected independent projects')
     for project in sections['Selected products'].one('div','resume-product-grid').all('article'):
         title = project.one('h3').text()
-        status = 'Early access' if title=='PackTune' else ('Private project' if title=='NestSyncFlow' else 'Live product')
+        status = 'Early access' if 'PackTune' in title else ('Private project' if title=='NestSyncFlow' else 'Live product')
         description = ' '.join(n.text() for n in project.all('p') if 'resume-meta' not in n.attrs.get('class',''))
         url = project.all('a')[-1].attrs['href']
         story.append(KeepTogether([p(f'<b>{clean(title)}</b> | {status}'),
@@ -110,10 +110,10 @@ def main():
     add(' | '.join(f'{clean(li.one("strong").text())}: {clean(li.one("span").text())}' for li in sections['Languages'].all('li')))
     output = ROOT/'assets/Aleksandar-Dimitrov-CV.pdf'
     SimpleDocTemplate(str(output),pagesize=A4,leftMargin=36,rightMargin=36,topMargin=28,bottomMargin=28,
-        title='Aleksandar Dimitrov - Frontend and Full-Stack Web Developer',author='Aleksandar Dimitrov').build(story)
+        title='Aleksandar Dimitrov - Full-Stack Developer',author='Aleksandar Dimitrov').build(story)
     reader = PdfReader(output)
     text = '\n'.join(page.extract_text() for page in reader.pages)
-    for expected in [email,'15-30','March 2025','August 2025','PackTune','ULSIT','Node.js','TypeScript']:
+    for expected in [email,'March 2025','August 2025','PackTune','ULSIT','Node.js','TypeScript']:
         if expected not in text: raise ValueError(f'PDF text check failed: {expected}')
     if len(reader.pages)!=1: raise ValueError(f'Expected one readable page, got {len(reader.pages)}')
     print(f'PDF written: {output} (1 page; dates, contact details and text verified)')

@@ -19,4 +19,4 @@ The export verifies one page, contact text, employment dates and essential field
 Render and inspect the resulting PDF after content changes before publishing.
 
 Do not treat personal projects as client work or add unverified performance metrics.
-Availability is 15–30 hours/week for remote freelance or part-time projects.
+Do not state a weekly-hours limit anywhere in the CV or site.
