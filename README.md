@@ -74,6 +74,16 @@ Before engineering, I worked as a business analyst intern. That experience still
 
 <img src="https://cdn.jsdelivr.net/gh/Alexdim06/Alexdim06@dfb64ebbc7313b5bfec09e518d961d6ec79013a9/assets/readme-wave.svg" width="100%" alt="" />
 
+### Open source, built for international hackathons
+
+| Project | What it is | Built with |
+| :--- | :--- | :--- |
+| [**Beat 281**](https://github.com/Alexdim06/beat-281) · [play](https://alexdim06.github.io/beat-281/) | A 90-second reaction game for an event booth. One offline HTML file, a second screen for the crowd, 214 automated checks | TypeScript, Canvas, Web Audio, Playwright |
+| [**Open Docent**](https://github.com/Alexdim06/open-docent) · [open](https://open-docent.open-docent.workers.dev) | Describe a lesson and AI agents build an exhibition from three museums' open collections. Every claim is checked against the open record | JavaScript, multi-agent network, three.js, Cloudflare |
+| [**Strange Room**](https://github.com/Alexdim06/loci-pico) · [film](https://youtu.be/yYtdUGZ8NPg) | A memory palace for PICO headsets, with 63 own 3D models | Kotlin, Jetpack Compose, PICO Spatial SDK |
+
+I direct AI coding agents on these projects and check their work with tests, measurements and independent reviews.
+
 ### Shopify app projects
 
 - **PackTune** — order packing recommendations, package selection and 3D packing previews; built with Shopify APIs, React Router, Node.js and Prisma.
