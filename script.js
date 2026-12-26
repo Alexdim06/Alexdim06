@@ -387,3 +387,108 @@ if (feedEl && !prefersReducedMotion) {
     }, 220);
   }, 3200);
 }
+
+const speedDemo = document.querySelector("[data-speed-demo]");
+
+if (speedDemo) {
+  const range = speedDemo.querySelector("input");
+  const bars = [...speedDemo.querySelectorAll("[data-speed-wave] i")];
+  const clipSeconds = 60;
+  let position = 0;
+  let last = 0;
+  let visible = false;
+
+  bars.forEach((bar, index) => {
+    const height = index % 12 > 9 ? 8 : 25 + 70 * Math.abs(Math.sin(index * 1.7) * Math.cos(index * 0.63));
+    bar.style.height = `${height}%`;
+  });
+
+  const drawBars = () => bars.forEach((bar, index) => bar.classList.toggle("played", index / bars.length < position));
+
+  const showSpeed = () => {
+    const speed = Number(range.value);
+    const minutes = 60 / speed;
+    const time = minutes < 10 ? minutes.toFixed(1).replace(".0", "") : Math.round(minutes);
+    speedDemo.querySelector("[data-speed-value]").textContent = `${speed.toFixed(2)}×`;
+    speedDemo.querySelector("[data-speed-note]").textContent = `A 60-minute lecture takes ${time} minutes.`;
+    range.setAttribute("aria-valuetext", `${speed.toFixed(2)} times speed`);
+  };
+
+  const play = (now) => {
+    if (!visible) return;
+    position = (position + ((now - last) / 1000) * (Number(range.value) / clipSeconds)) % 1;
+    last = now;
+    drawBars();
+    window.requestAnimationFrame(play);
+  };
+
+  range.addEventListener("input", showSpeed);
+  showSpeed();
+
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    position = 0.4;
+    drawBars();
+  } else {
+    new IntersectionObserver(([entry]) => {
+      const wasVisible = visible;
+      visible = entry.isIntersecting;
+      if (visible && !wasVisible) {
+        last = performance.now();
+        window.requestAnimationFrame(play);
+      }
+    }).observe(speedDemo);
+  }
+}
+
+const reaction = document.querySelector("[data-reaction]");
+
+if (reaction) {
+  const proTime = 281;
+  let timer;
+  let shownAt = 0;
+
+  const show = (state, title, hint) => {
+    reaction.dataset.state = state;
+    reaction.querySelector("[data-reaction-title]").textContent = title;
+    reaction.querySelector("[data-reaction-hint]").textContent = hint;
+  };
+
+  const press = (now) => {
+    if (reaction.dataset.state === "go") {
+      if (!shownAt) return;
+      const time = Math.max(1, Math.round(now - shownAt));
+      const gap = time - proTime;
+      const verdict = gap < 0 ? "You beat the pro!" : gap === 0 ? "Exactly as fast as the pro." : `The pro was ${gap} ms faster.`;
+      show("done", `${time} ms`, `${verdict} Press to try again`);
+    } else if (reaction.dataset.state === "wait") {
+      window.clearTimeout(timer);
+      show("early", "Too early", "Wait for the color. Press to try again");
+    } else {
+      show("wait", "Wait for it…", "Press when the panel turns lime");
+      timer = window.setTimeout(() => {
+        shownAt = 0;
+        show("go", "Now!", "Press!");
+        window.requestAnimationFrame((frame) => { shownAt = frame; });
+      }, 1200 + Math.random() * 2000);
+    }
+  };
+
+  // React on press, not release, so the time is honest. Start on click, so scrolling past on a phone does nothing.
+  let handled = false;
+  reaction.addEventListener("pointerdown", (event) => {
+    handled = event.button === 0 && ["wait", "go"].includes(reaction.dataset.state);
+    if (handled) press(event.timeStamp);
+  });
+  reaction.addEventListener("click", (event) => {
+    if (!handled) press(event.timeStamp);
+    handled = false;
+  });
+  reaction.addEventListener("keydown", (event) => {
+    if (event.key !== " " && event.key !== "Enter") return;
+    event.preventDefault();
+    if (!event.repeat) press(event.timeStamp);
+  });
+  reaction.addEventListener("keyup", (event) => {
+    if (event.key === " ") event.preventDefault();
+  });
+}
