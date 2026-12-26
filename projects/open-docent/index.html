@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How Aleksandar Dimitrov made Open Docent: AI agents turn a lesson description into an exhibition from three open museum collections, and every claim is checked.">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta property="og:title" content="Open Docent: AI agents that plan museum lessons">
+  <meta property="og:description" content="Describe a lesson. Get an exhibition from three museums, a printable handout and a gallery you can walk through.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alexdim06.github.io/Alexdim06/projects/open-docent/">
+  <meta property="og:image" content="https://alexdim06.github.io/Alexdim06/assets/work/open-docent-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://alexdim06.github.io/Alexdim06/projects/open-docent/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <title>Open Docent: AI agents that plan museum lessons</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://alexdim06.github.io/Alexdim06/projects/open-docent/",
+  "name": "Open Docent: AI agents that plan museum lessons",
+  "description": "How Aleksandar Dimitrov made Open Docent: AI agents turn a lesson description into an exhibition from three open museum collections, and every claim is checked.",
+  "author": {
+    "@id": "https://alexdim06.github.io/Alexdim06/#me"
+  },
+  "about": {
+    "@type": "WebApplication",
+    "@id": "https://alexdim06.github.io/Alexdim06/#open-docent",
+    "name": "Open Docent",
+    "url": "https://open-docent.open-docent.workers.dev",
+    "description": "AI agents turn a lesson description into an exhibition from three open museum collections.",
+    "creator": {
+      "@type": "Person",
+      "@id": "https://alexdim06.github.io/Alexdim06/#me",
+      "name": "Aleksandar Dimitrov",
+      "jobTitle": "Full-Stack Developer",
+      "url": "https://alexdim06.github.io/Alexdim06/",
+      "sameAs": [
+        "https://github.com/Alexdim06",
+        "https://www.linkedin.com/in/aleksandar-dimitrov-web/"
+      ]
+    },
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web browser"
+  }
+}
+  </script>
+  <script>
+    if (location.pathname.endsWith("/index.html")) {
+      history.replaceState(null, "", location.pathname.slice(0, -"index.html".length) + location.search + location.hash);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body class="case-study-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="../../" class="logo" aria-label="AD. Back to Aleksandar Dimitrov’s portfolio">AD<span>.</span></a>
+      <nav class="case-nav" aria-label="Case study navigation">
+        <a href="../../#projects">← All work</a>
+        <a href="../../resume/">CV</a>
+        <a href="https://open-docent.open-docent.workers.dev" target="_blank" rel="noreferrer" class="nav-cta">Visit the museum</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <div class="case-intro reveal">
+          <p class="section-index">Hackathon project / 2026</p>
+          <h1>Open <span>Docent</span></h1>
+          <p class="case-lead">Describe a lesson. Get an exhibition from three museums, a printable handout and a gallery you can walk through.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://open-docent.open-docent.workers.dev" target="_blank" rel="noreferrer">Visit the museum</a>
+            <a class="btn btn-secondary" href="https://youtu.be/XX1i2kkVV70" target="_blank" rel="noreferrer">Watch the film</a>
+            <a class="btn btn-secondary" href="https://github.com/Alexdim06/open-docent" target="_blank" rel="noreferrer">View code</a>
+          </div>
+          <div class="case-tags"><span>JavaScript</span><span>Multi-agent network</span><span>three.js</span><span>Cloudflare</span></div>
+        </div>
+        <div class="case-shot case-cover reveal"><img src="../../assets/work/docent-monet.webp" width="1400" height="875" alt="Water Lily Pond by Claude Monet at its real size in the Open Docent 3D gallery" decoding="async" fetchpriority="high"></div>
+      </div>
+    </section>
+
+    <section class="section case-section">
+      <div class="container case-split">
+        <div class="section-heading reveal">
+          <p class="section-index">01 / Idea</p>
+          <h2>Agents suggest.<br> <em>The record decides.</em></h2>
+        </div>
+        <div class="case-prose reveal">
+          <p class="lead">Museums share huge open collections, but a teacher with 45 minutes still has to search each one by hand.</p>
+          <p>Three agents plan the lesson, ask the collection of each museum and write the handout. The teacher approves every request and can change the wall at any time.</p>
+          <p>I directed AI coding agents on this project and checked their work with tests, measurements and independent reviews.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-section case-dark">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-index">02 / Decisions</p>
+          <h2>How it <em>works.</em></h2>
+        </div>
+        <div class="decision-grid">
+          <article class="reveal"><h3>Problem</h3><p>An AI model can invent a painting or get its licence wrong. During testing, one did.</p></article>
+          <article class="reveal"><h3>Check every claim</h3><p>The page compares the id, museum and licence of each work with the open record. A false claim loses its place, and the teacher sees both versions.</p></article>
+          <article class="reveal"><h3>Rules live in code</h3><p>A museum the teacher leaves out stays out. The page enforces that, not the prompt.</p></article>
+          <article class="reveal"><h3>No server</h3><p>The sites are static files. AI is optional and runs with the visitor’s own key, so hosting costs nothing extra.</p></article>
+        </div>
+        <div class="shot-grid">
+          <figure class="case-shot reveal"><img src="../../assets/work/docent-refused.webp" width="1400" height="875" alt="" decoding="async" loading="lazy"><figcaption>Three false claims are refused and shown next to what the open record says.</figcaption></figure>
+          <figure class="case-shot reveal"><img src="../../assets/work/docent-leave-out.webp" width="1400" height="875" alt="" decoding="async" loading="lazy"><figcaption>Leaving out Chicago replaces three works and keeps the others in place.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-index">03 / Facts</p>
+          <h2>What you can <em>check.</em></h2>
+        </div>
+        <div class="capability-grid case-facts">
+          <article class="capability-card reveal"><h3>90 of 90</h3><p>chosen works were still open access when checked with the museums’ own APIs.</p></article>
+          <article class="capability-card reveal"><h3>1,004</h3><p>works in the collection, all with an open licence and a link to the museum.</p></article>
+          <article class="capability-card reveal"><h3>16 of 16</h3><p>lesson themes found works from all three museums.</p></article>
+        </div>
+        <p class="case-limit"><strong>Not proven yet.</strong> No teacher has tested it in a class yet. It is an independent project and is not affiliated with the museums.</p>
+      </div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="container contact-inner reveal">
+        <p class="section-index">Next project</p>
+        <h2><em>Strange Room</em></h2>
+        <p>The tricycle is the tricuspid valve. The bishop’s hat is the mitral valve. Now try to forget them.</p>
+        <a class="contact-email" href="../strange-room/">See Strange Room</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Aleksandar Dimitrov</p>
+      <p><a href="../../">Back to portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="../../script.js"></script>
+</body>
+</html>

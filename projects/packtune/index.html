@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PackTune by Aleksandar Dimitrov is a Shopify app that picks the right box for each order, shows a 3D packing preview and prints the packing steps.">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta property="og:title" content="PackTune: box recommendations for Shopify orders">
+  <meta property="og:description" content="The smallest box for every order, chosen from the packaging a store already has.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alexdim06.github.io/Alexdim06/projects/packtune/">
+  <meta property="og:image" content="https://alexdim06.github.io/Alexdim06/assets/work/packtune-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://alexdim06.github.io/Alexdim06/projects/packtune/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <title>PackTune: box recommendations for Shopify orders</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://alexdim06.github.io/Alexdim06/projects/packtune/",
+  "name": "PackTune: box recommendations for Shopify orders",
+  "description": "PackTune by Aleksandar Dimitrov is a Shopify app that picks the right box for each order, shows a 3D packing preview and prints the packing steps.",
+  "author": {
+    "@id": "https://alexdim06.github.io/Alexdim06/#me"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "@id": "https://alexdim06.github.io/Alexdim06/#packtune",
+    "name": "PackTune",
+    "url": "https://packtune.systemaweb.com/",
+    "description": "PackTune by Aleksandar Dimitrov is a Shopify app that picks the right box for each order, shows a 3D packing preview and prints the packing steps.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Shopify",
+    "creator": {
+      "@type": "Person",
+      "@id": "https://alexdim06.github.io/Alexdim06/#me",
+      "name": "Aleksandar Dimitrov",
+      "jobTitle": "Full-Stack Developer",
+      "url": "https://alexdim06.github.io/Alexdim06/",
+      "sameAs": [
+        "https://github.com/Alexdim06",
+        "https://www.linkedin.com/in/aleksandar-dimitrov-web/"
+      ]
+    }
+  }
+}
+  </script>
+  <script>
+    if (location.pathname.endsWith("/index.html")) {
+      history.replaceState(null, "", location.pathname.slice(0, -"index.html".length) + location.search + location.hash);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body class="case-study-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="../../" class="logo" aria-label="AD. Back to Aleksandar Dimitrov’s portfolio">AD<span>.</span></a>
+      <nav class="case-nav" aria-label="Case study navigation">
+        <a href="../../#projects">← All work</a>
+        <a href="../../resume/">CV</a>
+        <a href="https://packtune.systemaweb.com/" target="_blank" rel="noreferrer" class="nav-cta">Open PackTune</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <div class="case-intro reveal">
+          <p class="section-index">Shopify app / Early access</p>
+          <h1>Pack<span>Tune</span></h1>
+          <p class="case-lead">The smallest box for every order, chosen from the packaging a store already has.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://packtune.systemaweb.com/" target="_blank" rel="noreferrer">Open PackTune</a>
+            <a class="btn btn-secondary" href="https://packtune.systemaweb.com/box-calculator" target="_blank" rel="noreferrer">Try the free calculator</a>
+            <a class="btn btn-secondary" href="https://youtu.be/13coE6wta-o" target="_blank" rel="noreferrer">Watch the walkthrough</a>
+          </div>
+          <div class="case-tags"><span>Shopify Admin GraphQL</span><span>React Router</span><span>Prisma</span></div>
+        </div>
+        <div class="case-shot case-cover reveal"><img src="../../assets/work/packtune.webp" width="1200" height="675" alt="PackTune, a Shopify packing app: an open box with two mugs and a shirt, next to a poster tube" decoding="async" fetchpriority="high"></div>
+      </div>
+    </section>
+
+    <section class="section case-section">
+      <div class="container case-split">
+        <div class="section-heading reveal">
+          <p class="section-index">01 / Idea</p>
+          <h2>Less guessing.<br> <em>Less empty space.</em></h2>
+        </div>
+        <div class="case-prose reveal">
+          <p class="lead">The same order should not leave in three different boxes depending on who packed it.</p>
+          <p>A store enters its product sizes and the packages it stocks. PackTune then suggests what to use for each order and shows where every item goes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-section case-dark">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-index">02 / Decisions</p>
+          <h2>How it <em>works.</em></h2>
+        </div>
+        <div class="decision-grid">
+          <article class="reveal"><h3>Problem</h3><p>Oversized boxes waste filler and can raise the shipping price, because carriers also charge for size.</p></article>
+          <article class="reveal"><h3>Use what is there</h3><p>It chooses only from the boxes, mailers and tubes the store already buys.</p></article>
+          <article class="reveal"><h3>Split when needed</h3><p>Two mugs and a shirt share a box. A rolled poster goes in a tube. The app says so instead of picking one huge carton.</p></article>
+          <article class="reveal"><h3>Steps for the packer</h3><p>Each order gets a 3D preview and a printable slip with packing steps.</p></article>
+        </div>
+        <div class="shot-grid">
+          <figure class="case-shot reveal"><img src="../../assets/work/packtune-result.webp" width="1004" height="444" alt="" decoding="async" loading="lazy"><figcaption>The free calculator splits a mixed order into a box and a tube.</figcaption></figure>
+          <figure class="case-shot reveal"><img src="../../assets/work/packtune-3d.webp" width="954" height="479" alt="" decoding="async" loading="lazy"><figcaption>The 3D preview places one item at a time.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-index">03 / Facts</p>
+          <h2>What you can <em>check.</em></h2>
+        </div>
+        <div class="capability-grid case-facts">
+          <article class="capability-card reveal"><h3>25</h3><p>orders a month are included in the free plan.</p></article>
+          <article class="capability-card reveal"><h3>3D</h3><p>preview shows where every item goes.</p></article>
+          <article class="capability-card reveal"><h3>0</h3><p>sign-ups needed for the box calculator.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="container contact-inner reveal">
+        <p class="section-index">Next project</p>
+        <h2><em>Beat 281</em></h2>
+        <p>They shoot first. How fast do you hit back? A 90-second booth game where the opponent is a real number.</p>
+        <a class="contact-email" href="../beat-281/">See Beat 281</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Aleksandar Dimitrov</p>
+      <p><a href="../../">Back to portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="../../script.js"></script>
+</body>
+</html>

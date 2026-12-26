@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How Aleksandar Dimitrov made Beat 281, a reaction game for event booths in one offline HTML file, with 281 ms from professional match data as the opponent.">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta property="og:title" content="Beat 281: how a 90-second reaction game was made">
+  <meta property="og:description" content="They shoot first. How fast do you hit back? A 90-second booth game where the opponent is a real number.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alexdim06.github.io/Alexdim06/projects/beat-281/">
+  <meta property="og:image" content="https://alexdim06.github.io/Alexdim06/assets/work/beat-281-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://alexdim06.github.io/Alexdim06/projects/beat-281/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <title>Beat 281: how a 90-second reaction game was made</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://alexdim06.github.io/Alexdim06/projects/beat-281/",
+  "name": "Beat 281: how a 90-second reaction game was made",
+  "description": "How Aleksandar Dimitrov made Beat 281, a reaction game for event booths in one offline HTML file, with 281 ms from professional match data as the opponent.",
+  "author": {
+    "@id": "https://alexdim06.github.io/Alexdim06/#me"
+  },
+  "about": {
+    "@type": "VideoGame",
+    "@id": "https://alexdim06.github.io/Alexdim06/#beat-281",
+    "name": "Beat 281",
+    "url": "https://alexdim06.github.io/beat-281/",
+    "description": "A 90-second reaction game for event booths in one offline HTML file.",
+    "creator": {
+      "@type": "Person",
+      "@id": "https://alexdim06.github.io/Alexdim06/#me",
+      "name": "Aleksandar Dimitrov",
+      "jobTitle": "Full-Stack Developer",
+      "url": "https://alexdim06.github.io/Alexdim06/",
+      "sameAs": [
+        "https://github.com/Alexdim06",
+        "https://www.linkedin.com/in/aleksandar-dimitrov-web/"
+      ]
+    },
+    "gamePlatform": "Web browser"
+  }
+}
+  </script>
+  <script>
+    if (location.pathname.endsWith("/index.html")) {
+      history.replaceState(null, "", location.pathname.slice(0, -"index.html".length) + location.search + location.hash);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body class="case-study-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="../../" class="logo" aria-label="AD. Back to Aleksandar Dimitrov’s portfolio">AD<span>.</span></a>
+      <nav class="case-nav" aria-label="Case study navigation">
+        <a href="../../#projects">← All work</a>
+        <a href="../../resume/">CV</a>
+        <a href="https://alexdim06.github.io/beat-281/" target="_blank" rel="noreferrer" class="nav-cta">Play the game</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="case-hero">
+      <div class="container">
+        <div class="case-intro reveal">
+          <p class="section-index">Hackathon game / 2026</p>
+          <h1>Beat <span>281</span></h1>
+          <p class="case-lead">They shoot first. How fast do you hit back? A 90-second booth game where the opponent is a real number.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://alexdim06.github.io/beat-281/" target="_blank" rel="noreferrer">Play the game</a>
+            <a class="btn btn-secondary" href="https://youtu.be/ySnzmpMRH38" target="_blank" rel="noreferrer">Watch the film</a>
+            <a class="btn btn-secondary" href="https://github.com/Alexdim06/beat-281" target="_blank" rel="noreferrer">View code</a>
+          </div>
+          <div class="case-tags"><span>TypeScript</span><span>Canvas</span><span>Web Audio</span><span>Vite</span><span>Playwright</span><span>Python</span></div>
+        </div>
+        <div class="case-shot case-cover reveal"><img src="../../assets/work/beat-cover.webp" width="1400" height="788" alt="A robot from Beat 281 beside the words They shoot first, 281 ms, can you hit back?" decoding="async" fetchpriority="high"></div>
+      </div>
+    </section>
+
+    <section class="section case-section">
+      <div class="container case-split">
+        <div class="section-heading reveal">
+          <p class="section-index">01 / Idea</p>
+          <h2>One number.<br> <em>One question.</em></h2>
+        </div>
+        <div class="case-prose reveal">
+          <p class="lead">Reaction games usually compare you with a made-up score. This one compares you with professionals.</p>
+          <p>I measured the time from a pro taking a hit to that pro’s first hit back on the same enemy. Across 8,915 exchanges in the match data, the median is 281 ms. It is a target to have fun with, not a lab test.</p>
+          <p>I directed AI coding agents on this project and checked their work with tests, measurements and independent reviews.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-section case-dark">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-index">02 / Decisions</p>
+          <h2>How it <em>works.</em></h2>
+        </div>
+        <div class="decision-grid">
+          <article class="reveal"><h3>Problem</h3><p>A booth has a queue, a noisy hall and often no reliable internet. Nobody wants to log in to play for a minute.</p></article>
+          <article class="reveal"><h3>One file</h3><p>The game is a single HTML file with no runtime dependencies and no network requests. It works with the cable out.</p></article>
+          <article class="reveal"><h3>A game for the queue</h3><p>A second screen shows the live score, so people waiting can follow the run and shout answers.</p></article>
+          <article class="reveal"><h3>Made in code</h3><p>Python scripts build the rooms, robots and drone in Blender. Every sound is generated while you play.</p></article>
+        </div>
+        <div class="shot-grid">
+          <figure class="case-shot reveal"><img src="../../assets/work/beat-call.webp" width="1280" height="720" alt="" decoding="async" loading="lazy"><figcaption>The Call asks what happened in real rounds: two attackers against three defenders, 19% or 31%?</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section case-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-index">03 / Facts</p>
+          <h2>What you can <em>check.</em></h2>
+        </div>
+        <div class="capability-grid case-facts">
+          <article class="capability-card reveal"><h3>216</h3><p>checks pass: 154 unit tests, 30 data tests and 32 browser tests.</p></article>
+          <article class="capability-card reveal"><h3>1,128</h3><p>automated rounds in a row with no recorded errors.</p></article>
+          <article class="capability-card reveal"><h3>0</h3><p>network requests from the game during the endurance test.</p></article>
+        </div>
+        <p class="case-limit"><strong>Not proven yet.</strong> It has not been tested at a real event yet. It is an unofficial entry for Cloud9 × JetBrains Sky’s The Limit 2026.</p>
+      </div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="container contact-inner reveal">
+        <p class="section-index">Next project</p>
+        <h2><em>Open Docent</em></h2>
+        <p>Describe a lesson. Get an exhibition from three museums, a printable handout and a gallery you can walk through.</p>
+        <a class="contact-email" href="../open-docent/">See Open Docent</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Aleksandar Dimitrov</p>
+      <p><a href="../../">Back to portfolio</a></p>
+    </div>
+  </footer>
+
+  <script src="../../script.js"></script>
+</body>
+</html>

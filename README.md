@@ -42,7 +42,7 @@ I'm Aleksandar Dimitrov, a full-stack developer at **Industria Technology** in S
 <summary><b>What each project does, in plain text</b></summary>
 
 - **Ultimate Video Enhancer (UVE)** is a browser extension for people who learn from video. It sets playback speed from 0.1× to 16×, boosts volume up to 600% and remembers the speed for each site. It is live for Chrome, Firefox and Edge, with a free tier and a Stripe-powered Pro license sold on [systemaweb.com](https://systemaweb.com/).
-- **Beat 281** is a reaction game for event booths. It ships as one offline HTML file, written in TypeScript with Canvas and Web Audio, and has 214 automated checks.
+- **Beat 281** is a reaction game for event booths. It ships as one offline HTML file, written in TypeScript with Canvas and Web Audio, and has 216 automated checks.
 - **Open Docent** turns a lesson description into an exhibition from three museums' open collections and checks every claim against the open record. It was [accepted into the Agentic Web list](https://github.com/cognizant-ai-labs/agentic-web/pull/380).
 - **Strange Room** teaches with the method of loci on PICO headsets. It is written in Kotlin with Jetpack Compose and uses 63 original 3D models.
 - **NestSyncFlow** is a real-time workflow platform with authentication, live sync and analytics.

@@ -987,6 +987,50 @@ h2 {
   transform: translate(3px, -3px);
 }
 
+.case-shot {
+  margin: 0;
+}
+
+.case-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.case-shot figcaption,
+.case-limit {
+  margin-top: 0.8rem;
+  color: #b9bab3;
+}
+
+.case-limit {
+  max-width: 44rem;
+  margin-top: 2rem;
+}
+
+.case-prose p + p:not(.lead) {
+  margin-top: 1rem;
+}
+
+.case-facts .capability-card h3 {
+  color: var(--acid);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.case-cover {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 1.4rem;
+  margin-top: 1.4rem;
+}
+
 .duotone-def {
   position: absolute;
 }
