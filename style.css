@@ -2106,7 +2106,6 @@ h2 {
   min-height: 0;
 }
 
-.resume-rail .resume-panel:last-child,
 .resume-main .resume-panel:last-child {
   flex: 1 1 auto;
 }
@@ -2334,7 +2333,7 @@ h2 {
 
 .resume-product-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 0.55rem;
 }
 
@@ -2342,11 +2341,9 @@ h2 {
   padding: 0.65rem;
   border: 1px solid rgba(243, 241, 233, 0.08);
   border-radius: 10px;
-  height: 200px;
   background: rgba(255, 255, 255, 0.012);
   display: flex;
   flex-direction: column;
-  justify-content: center;
 }
 
 .resume-product-grid header {
@@ -3423,6 +3420,153 @@ html.pdf-export .reveal {
 
   .uve-player-speed {
     font-size: 2.4rem;
+  }
+}
+
+/* Phones: face and contact on the first screen, thumb-sized links, less scrolling */
+.phone-only {
+  display: none;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  .hero {
+    padding-block: 1.75rem 3rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 11.6vw, 4rem);
+  }
+
+  .hero-grid {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-copy .eyebrow {
+    letter-spacing: 0.06em;
+  }
+
+  .quick-facts strong {
+    font-size: clamp(1rem, 5.2vw, 1.45rem);
+  }
+
+  .portrait-frame img,
+  .portrait-frame:hover img {
+    transform: scale(1.9);
+    transform-origin: 52% 22%;
+  }
+
+  .hero-copy .availability,
+  .hero-copy .eyebrow {
+    max-width: calc(100% - 116px);
+  }
+
+  .portrait-column {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 96px;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .portrait-frame {
+    width: 96px;
+    height: 116px;
+    min-height: 0;
+    transform: none;
+    animation: none;
+  }
+
+  .portrait-clock,
+  .portrait-label,
+  .portrait-caption,
+  .journey-flourish {
+    display: none;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-actions .btn-primary {
+    grid-column: 1 / -1;
+  }
+
+  .hero-actions .phone-only {
+    display: inline-flex;
+  }
+
+  :not(p) > .text-link,
+  .social-links a,
+  .resume-contact-inline a,
+  .resume-contact a,
+  .resume-product-grid a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .logo,
+  .case-nav a {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .faq-list details {
+    padding-block: 0;
+  }
+
+  .faq-list summary {
+    min-height: 56px;
+  }
+
+  .faq-list details[open] {
+    padding-bottom: 1rem;
+  }
+
+  .capability-card:nth-child(n) {
+    min-height: 0;
+  }
+
+  .resume-contact-inline a {
+    overflow-wrap: anywhere;
+  }
+
+  .resume-main {
+    order: -1;
+  }
+
+  .resume-product-grid article {
+    display: block;
+  }
+
+  .resume-product-grid a {
+    margin-block: 0;
+    font-size: 0.85rem;
+  }
+
+  .resume-panel h2,
+  .resume-contact span,
+  .resume-portrait-badge,
+  .badge-live,
+  .badge-private {
+    font-size: 0.7rem;
   }
 }
 

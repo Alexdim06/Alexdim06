@@ -67,8 +67,9 @@ def main():
     styles = {
         'name': ParagraphStyle('name',fontName='Helvetica-Bold',fontSize=22,leading=26,spaceAfter=3,textColor=ink),
         'role': ParagraphStyle('role',fontName='Helvetica',fontSize=11.2,leading=15,spaceAfter=5,textColor=green),
-        'body': ParagraphStyle('body',fontName='Helvetica',fontSize=8.8,leading=11.4,spaceAfter=3,textColor=ink),
-        'small': ParagraphStyle('small',fontName='Helvetica',fontSize=8.3,leading=11,spaceAfter=3,textColor=ink),
+        'body': ParagraphStyle('body',fontName='Helvetica',fontSize=8.8,leading=11.2,spaceAfter=2,textColor=ink),
+        'entry': ParagraphStyle('entry',fontName='Helvetica',fontSize=8.8,leading=11.2,spaceBefore=5,spaceAfter=1,textColor=ink),
+        'small': ParagraphStyle('small',fontName='Helvetica',fontSize=8.3,leading=11,spaceAfter=2,textColor=ink),
         'section': ParagraphStyle('section',fontName='Helvetica-Bold',fontSize=10,leading=13,spaceBefore=5,spaceAfter=3,textColor=green),
     }
     story = []
@@ -81,9 +82,8 @@ def main():
     contacts = sections['Contact']
     email = next(a.attrs['href'][7:] for a in contacts.all('a') if a.attrs.get('href','').startswith('mailto:'))
     add(f'{clean(contacts.one("span","resume-contact-value").text())} | {clean(email)} | Remote, EU (CET)')
-    for label in ['Portfolio','GitHub','LinkedIn']:
-        li = next(li for li in contacts.all('li') if li.one('span').text()==label)
-        add(f'{label}: {link(li.one("a").attrs["href"])}','small')
+    urls = {li.one('span').text(): li.one('a').attrs['href'] for li in contacts.all('li') if li.all('a')}
+    add(' | '.join(link(urls[label]) for label in ['Portfolio','GitHub','LinkedIn']),'small')
     heading('Profile')
     add(clean(sections['Profile'].one('p').text()))
     heading('Technical skills')
@@ -94,26 +94,27 @@ def main():
     for entry in sections['Experience'].all('article','resume-entry'):
         if 'resume-earlier' in entry.attrs.get('class',''):
             continue
-        items = [p(f'<b>{clean(entry.one("h3").text())}</b><br/>{clean(entry.one("time").text())}')]
+        items = [p(f'<b>{clean(entry.one("h3").text())}</b> | {clean(entry.one("time").text())}','entry')]
         items.extend(p('- '+clean(li.text())) for li in entry.all('li'))
         story.append(KeepTogether(items))
     heading('Selected independent projects')
+    add(clean(sections['Selected products'].one('p','resume-products-note').text()))
     for project in sections['Selected products'].one('div','resume-product-grid').all('article'):
         title = project.one('h3').text()
-        status = 'Early access' if 'PackTune' in title else ('Private project' if title=='NestSyncFlow' else 'Live product')
+        status = project.one('header').all('span')[-1].text()
         description = ' '.join(n.text() for n in project.all('p') if 'resume-meta' not in n.attrs.get('class',''))
         url = project.all('a')[-1].attrs['href']
-        story.append(KeepTogether([p(f'<b>{clean(title)}</b> | {status}'),
-            p(clean(project.one('p','resume-meta').text())+'<br/>'+clean(description)), p(link(url),'small')]))
+        story.append(KeepTogether([p(f'<b>{clean(title)}</b> | {clean(status)} | {link(url)}','entry'),
+            p(clean(project.one('p','resume-meta').text())+'<br/>'+clean(description))]))
     heading('Education and languages')
-    add(line_breaks(sections['Education'].one('p')))
+    add(line_breaks(sections['Education'].one('p')).replace('<br/>',' | '))
     add(' | '.join(f'{clean(li.one("strong").text())}: {clean(li.one("span").text())}' for li in sections['Languages'].all('li')))
     output = ROOT/'assets/Aleksandar-Dimitrov-CV.pdf'
-    SimpleDocTemplate(str(output),pagesize=A4,leftMargin=36,rightMargin=36,topMargin=28,bottomMargin=28,
+    SimpleDocTemplate(str(output),pagesize=A4,leftMargin=36,rightMargin=36,topMargin=24,bottomMargin=24,
         title='Aleksandar Dimitrov - Full-Stack Developer',author='Aleksandar Dimitrov').build(story)
     reader = PdfReader(output)
     text = '\n'.join(page.extract_text() for page in reader.pages)
-    for expected in [email,'March 2025','August 2025','PackTune','ULSIT','Node.js','TypeScript']:
+    for expected in [email,'March 2025','August 2025','PackTune','Beat 281','Open Docent','Strange Room','ULSIT','Node.js','TypeScript']:
         if expected not in text: raise ValueError(f'PDF text check failed: {expected}')
     if len(reader.pages)!=1: raise ValueError(f'Expected one readable page, got {len(reader.pages)}')
     print(f'PDF written: {output} (1 page; dates, contact details and text verified)')
