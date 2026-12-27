@@ -4,6 +4,7 @@
 
 <a href="https://alexdim06.github.io/Alexdim06/"><img src="./assets/readme/btn-portfolio.webp" height="40" alt="Portfolio" /></a>
 <a href="https://www.linkedin.com/in/aleksandar-dimitrov-web/"><img src="./assets/readme/btn-linkedin.webp" height="40" alt="LinkedIn" /></a>
+<a href="https://devpost.com/Alexdim06"><img src="./assets/readme/btn-devpost.webp" height="40" alt="Devpost" /></a>
 <a href="mailto:alex.06dimitrov@gmail.com"><img src="./assets/readme/btn-email.webp" height="40" alt="Email me" /></a>
 
 ### Try something I built
@@ -32,7 +33,7 @@
 ### More products
 
 <a href="https://alexdim06.github.io/Alexdim06/projects/nestsyncflow/"><picture><source media="(max-width: 600px)" srcset="./assets/readme/nest-m.webp"><img src="./assets/readme/nest.webp" width="100%" alt="NestSyncFlow. A real-time workflow platform with React, Express, PostgreSQL and WebSocket." /></picture></a>
-<picture><source media="(max-width: 600px)" srcset="./assets/readme/shopify-m.webp"><img src="./assets/readme/shopify.webp" width="100%" alt="PackTune and SkuHalo. Shopify apps for order packing with 3D previews, and for product catalog audits." /></picture>
+<a href="https://alexdim06.github.io/Alexdim06/projects/packtune/"><picture><source media="(max-width: 600px)" srcset="./assets/readme/shopify-m.webp"><img src="./assets/readme/shopify.webp" width="100%" alt="PackTune. A Shopify app that picks the right box for each order, with a 3D packing preview." /></picture></a>
 
 ### About
 
@@ -46,7 +47,7 @@ I'm Aleksandar Dimitrov, a full-stack developer at **Industria Technology** in S
 - **Open Docent** turns a lesson description into an exhibition from three museums' open collections and checks every claim against the open record. It was [accepted into the Agentic Web list](https://github.com/cognizant-ai-labs/agentic-web/pull/380).
 - **Strange Room** teaches with the method of loci on PICO headsets. It is written in Kotlin with Jetpack Compose and uses 63 original 3D models.
 - **NestSyncFlow** is a real-time workflow platform with authentication, live sync and analytics.
-- **PackTune** recommends how to pack Shopify orders. **SkuHalo** finds missing content in Shopify catalogs.
+- **PackTune** recommends how to pack Shopify orders. I am also prototyping **SkuHalo**, a Shopify catalog audit app that is not released.
 
 I direct AI coding agents on Beat 281, Open Docent and Strange Room, and check their work with tests, measurements and independent reviews.
 

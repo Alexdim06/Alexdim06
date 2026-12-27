@@ -2,11 +2,13 @@ const menuBtn = document.getElementById("menuBtn");
 const siteNav = document.getElementById("siteNav");
 const navLinks = document.querySelectorAll(".site-nav a");
 const yearEl = document.getElementById("year");
+const isBulgarian = document.documentElement.lang === "bg";
+const t = (en, bg) => (isBulgarian ? bg : en);
 const closeMenu = () => {
   if (!menuBtn || !siteNav) return;
   siteNav.classList.remove("open");
   menuBtn.setAttribute("aria-expanded", "false");
-  menuBtn.setAttribute("aria-label", "Open navigation menu");
+  menuBtn.setAttribute("aria-label", t("Open navigation menu", "Отвори менюто"));
 };
 
 if (yearEl) {
@@ -17,7 +19,7 @@ if (menuBtn && siteNav) {
   menuBtn.addEventListener("click", () => {
     const isOpen = siteNav.classList.toggle("open");
     menuBtn.setAttribute("aria-expanded", String(isOpen));
-    menuBtn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    menuBtn.setAttribute("aria-label", isOpen ? t("Close navigation menu", "Затвори менюто") : t("Open navigation menu", "Отвори менюто"));
   });
 
   document.addEventListener("keydown", (event) => {
@@ -222,7 +224,7 @@ if (clockEl) {
       hour12: false
     }).format(new Date());
 
-    clockEl.textContent = `Sofia · ${time}`;
+    clockEl.textContent = `${t("Sofia", "София")} · ${time}`;
   };
 
   updateSofiaClock();
@@ -410,8 +412,8 @@ if (speedDemo) {
     const minutes = 60 / speed;
     const time = minutes < 10 ? minutes.toFixed(1).replace(".0", "") : Math.round(minutes);
     speedDemo.querySelector("[data-speed-value]").textContent = `${speed.toFixed(2)}×`;
-    speedDemo.querySelector("[data-speed-note]").textContent = `A 60-minute lecture takes ${time} minutes.`;
-    range.setAttribute("aria-valuetext", `${speed.toFixed(2)} times speed`);
+    speedDemo.querySelector("[data-speed-note]").textContent = t(`A 60-minute lecture takes ${time} minutes.`, `Лекция от 60 минути отнема ${String(time).replace(".", ",")} минути.`);
+    range.setAttribute("aria-valuetext", t(`${speed.toFixed(2)} times speed`, `Скорост ${speed.toFixed(2)} пъти`));
   };
 
   const play = (now) => {
@@ -444,11 +446,16 @@ const reaction = document.querySelector("[data-reaction]");
 
 if (reaction) {
   const proTime = 281;
+  const shareBtn = document.querySelector("[data-share]");
+  const shareLabel = shareBtn.textContent;
   let timer;
   let shownAt = 0;
+  let result = 0;
 
   const show = (state, title, hint) => {
     reaction.dataset.state = state;
+    shareBtn.hidden = state !== "done";
+    shareBtn.textContent = shareLabel;
     reaction.querySelector("[data-reaction-title]").textContent = title;
     reaction.querySelector("[data-reaction-hint]").textContent = hint;
   };
@@ -458,20 +465,77 @@ if (reaction) {
       if (!shownAt) return;
       const time = Math.max(1, Math.round(now - shownAt));
       const gap = time - proTime;
-      const verdict = gap < 0 ? "You beat the pro!" : gap === 0 ? "Exactly as fast as the pro." : `The pro was ${gap} ms faster.`;
-      show("done", `${time} ms`, `${verdict} Press to try again`);
+      const verdict = gap < 0
+        ? t("You beat the pro!", "Изпревари професионалиста!")
+        : gap === 0
+          ? t("Exactly as fast as the pro.", "Точно колкото професионалиста.")
+          : t(`The pro was ${gap} ms faster.`, `Професионалистът е с ${gap} ms по-бърз.`);
+      result = time;
+      show("done", `${time} ms`, `${verdict} ${t("Press to try again", "Натисни за нов опит")}`);
     } else if (reaction.dataset.state === "wait") {
       window.clearTimeout(timer);
-      show("early", "Too early", "Wait for the color. Press to try again");
+      show("early", t("Too early", "Твърде рано"), t("Wait for the color. Press to try again", "Изчакай цвета. Натисни за нов опит"));
     } else {
-      show("wait", "Wait for it…", "Press when the panel turns lime");
+      show("wait", t("Wait for it…", "Изчакай…"), t("Press when the panel turns lime", "Натисни, когато полето светне"));
       timer = window.setTimeout(() => {
         shownAt = 0;
-        show("go", "Now!", "Press!");
+        show("go", t("Now!", "Сега!"), t("Press!", "Натисни!"));
         window.requestAnimationFrame((frame) => { shownAt = frame; });
       }, 1200 + Math.random() * 2000);
     }
   };
+
+  const drawResult = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const pen = canvas.getContext("2d");
+    const write = (text, x, y, size, color, weight = 800) => {
+      pen.fillStyle = color;
+      do pen.font = `${weight} ${size}px Manrope, sans-serif`;
+      while (pen.measureText(text).width > 1000 - x && (size -= 4) > 20);
+      pen.fillText(text, x, y);
+    };
+    pen.fillStyle = "#0b0d0c";
+    pen.fillRect(0, 0, 1080, 1350);
+    pen.fillStyle = "#c8ff47";
+    pen.fillRect(0, 0, 1080, 16);
+    write(t("My reaction time", "Моята реакция"), 80, 170, 56, "#f3f1e9", 700);
+    write(`${result} ms`, 70, 440, 270, "#c8ff47");
+    const longest = Math.max(result, proTime);
+    [[t("Me", "Аз"), result, "#c8ff47"], [t("A pro", "Професионалист"), proTime, "#5b6354"]].forEach(([name, time, color], row) => {
+      const y = 580 + row * 170;
+      write(`${name}, ${time} ms`, 80, y, 40, "#f3f1e9", 600);
+      pen.fillStyle = color;
+      pen.fillRect(80, y + 28, (920 * time) / longest, 56);
+    });
+    write(t("Can you beat me?", "Можеш ли по-бързо?"), 80, 1060, 96, "#f3f1e9");
+    write("alexdim06.github.io/Alexdim06", 80, 1190, 46, "#c8ff47", 700);
+    write(t("Made by Aleksandar Dimitrov", "Направено от Александър Димитров"), 80, 1260, 36, "#a5a69f", 600);
+    return new Promise((resolve) => { canvas.toBlob(resolve, "image/png"); });
+  };
+
+  shareBtn.addEventListener("click", async () => {
+    const blob = await drawResult();
+    const file = new File([blob], `reaction-${result}-ms.png`, { type: "image/png" });
+    const url = `https://alexdim06.github.io/Alexdim06/${t("", "bg/")}#beat-281`;
+    const data = { files: [file], text: t(`I reacted in ${result} ms. Can you beat me? ${url}`, `Реагирах за ${result} ms. Можеш ли по-бързо? ${url}`) };
+
+    if (navigator.canShare?.(data)) {
+      try {
+        await navigator.share(data);
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = file.name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    shareBtn.textContent = t("Picture saved", "Картинката е запазена");
+  });
 
   // React on press, not release, so the time is honest. Start on click, so scrolling past on a phone does nothing.
   let handled = false;
@@ -532,7 +596,7 @@ if (life) {
     draw();
   };
   const showState = () => {
-    toggle.textContent = playing ? "Pause" : "Play";
+    toggle.textContent = playing ? t("Pause", "Пауза") : t("Play", "Пусни");
   };
 
   new ResizeObserver(() => {

@@ -15,6 +15,9 @@
   <meta property="og:image:alt" content="Aleksandar Dimitrov. I turn curiosity into working software.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://alexdim06.github.io/Alexdim06/">
+  <link rel="alternate" hreflang="en" href="https://alexdim06.github.io/Alexdim06/">
+  <link rel="alternate" hreflang="bg" href="https://alexdim06.github.io/Alexdim06/bg/">
+  <link rel="alternate" hreflang="x-default" href="https://alexdim06.github.io/Alexdim06/">
   <script>
     if (location.pathname.endsWith("/index.html")) {
       history.replaceState(null, "", location.pathname.slice(0, -"index.html".length) + location.search + location.hash);
@@ -133,6 +136,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="#home" class="logo" aria-label="AD. Aleksandar Dimitrov, home">AD<span>.</span></a>
+      <a class="lang-link" href="bg/" hreflang="bg" lang="bg" aria-label="Български">БГ</a>
       <button id="menuBtn" class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="siteNav" aria-expanded="false">
         <span></span><span></span>
       </button>
@@ -244,10 +248,13 @@
               </div>
               <a class="text-link" href="projects/beat-281/">See how it is built <span aria-hidden="true">↗</span></a>
             </div>
-            <button class="work-media reaction" type="button" data-reaction>
+            <div class="work-media">
+            <button class="reaction" type="button" data-reaction>
               <img src="assets/work/beat-281.webp" width="670" height="520" alt="" loading="lazy" decoding="async">
               <span class="reaction-text" aria-live="polite"><strong data-reaction-title>Can you beat 281 ms?</strong><span data-reaction-hint>Press to start</span></span>
             </button>
+            <button class="btn btn-primary share-result" type="button" data-share hidden>Share my result</button>
+            </div>
           </article>
 
           <article class="work reveal" id="open-docent">

@@ -12,6 +12,11 @@
   --font-body: "DM Sans", sans-serif;
 }
 
+/* DM Sans has no Cyrillic letters */
+html:lang(bg) {
+  --font-body: "Manrope", sans-serif;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -246,6 +251,30 @@ body.scrolled .nav-wrap {
 .site-nav .nav-cta.active {
   background: var(--acid);
   color: #0b0d0c;
+}
+
+.site-nav,
+.lang-link {
+  margin-left: auto;
+}
+
+.lang-link {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: var(--acid);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (min-width: 721px) {
+  .lang-link {
+    order: 1;
+    margin-left: 1rem;
+  }
 }
 
 .menu-btn {
@@ -1160,9 +1189,11 @@ h2 {
 }
 
 .reaction {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   border: 0;
+  background: none;
   color: var(--ink);
   cursor: pointer;
   font: inherit;
@@ -1172,6 +1203,17 @@ h2 {
 
 .reaction:focus-visible {
   outline-offset: -6px;
+}
+
+.share-result {
+  font-family: inherit;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+.share-result[hidden] {
+  display: none;
 }
 
 .reaction-text {
@@ -3616,6 +3658,10 @@ html.pdf-export .reveal {
 
   .hero-actions .btn {
     width: 100%;
+  }
+
+  .hero-actions .btn:lang(bg) {
+    padding-inline: 0.5rem;
   }
 
   .hero-actions .btn-primary {
