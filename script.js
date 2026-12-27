@@ -492,3 +492,80 @@ if (reaction) {
     if (event.key === " ") event.preventDefault();
   });
 }
+
+// Conway's Game of Life on a grid whose edges wrap around. Cells are 0 or 1.
+const nextGeneration = (cells, columns) => {
+  const rows = cells.length / columns;
+  return cells.map((alive, index) => {
+    const x = index % columns;
+    const y = (index - x) / columns;
+    let neighbours = -alive;
+    for (let dy = -1; dy <= 1; dy += 1) {
+      for (let dx = -1; dx <= 1; dx += 1) {
+        neighbours += cells[((y + dy + rows) % rows) * columns + ((x + dx + columns) % columns)];
+      }
+    }
+    return neighbours === 3 || (alive && neighbours === 2) ? 1 : 0;
+  });
+};
+
+const life = document.querySelector("[data-life]");
+
+if (life) {
+  const cellSize = 12;
+  const pen = life.getContext("2d");
+  const toggle = document.querySelector("[data-life-toggle]");
+  let columns = 0;
+  let cells = new Uint8Array();
+  let playing = !prefersReducedMotion;
+  let visible = false;
+
+  const draw = () => {
+    pen.clearRect(0, 0, life.width, life.height);
+    pen.fillStyle = "#c8ff47";
+    cells.forEach((alive, index) => {
+      if (alive) pen.fillRect((index % columns) * cellSize + 1, Math.floor(index / columns) * cellSize + 1, cellSize - 2, cellSize - 2);
+    });
+  };
+  const shuffle = () => {
+    cells = cells.map(() => (Math.random() < 0.22 ? 1 : 0));
+    draw();
+  };
+  const showState = () => {
+    toggle.textContent = playing ? "Pause" : "Play";
+  };
+
+  new ResizeObserver(() => {
+    if (life.width === life.clientWidth && life.height === life.clientHeight) return;
+    life.width = life.clientWidth;
+    life.height = life.clientHeight;
+    columns = Math.max(3, Math.floor(life.width / cellSize));
+    cells = new Uint8Array(columns * Math.max(3, Math.floor(life.height / cellSize)));
+    shuffle();
+  }).observe(life);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+  }).observe(life);
+
+  setInterval(() => {
+    if (!playing || !visible || document.hidden) return;
+    cells = nextGeneration(cells, columns);
+    draw();
+  }, 120);
+
+  life.addEventListener("click", (event) => {
+    const x = Math.floor(event.offsetX / cellSize);
+    const y = Math.floor(event.offsetY / cellSize);
+    const rows = cells.length / columns;
+    [[1, 0], [2, 1], [0, 2], [1, 2], [2, 2]].forEach(([dx, dy]) => {
+      cells[((y + dy) % rows) * columns + ((x + dx) % columns)] = 1;
+    });
+    draw();
+  });
+  toggle.addEventListener("click", () => {
+    playing = !playing;
+    showState();
+  });
+  document.querySelector("[data-life-shuffle]").addEventListener("click", shuffle);
+  showState();
+}

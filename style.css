@@ -2583,17 +2583,133 @@ html.pdf-export .reveal {
 }
 
 .social-links {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.6rem;
   margin-top: 2.8rem;
 }
 
 .social-links a {
-  color: #35401f;
-  font-size: 0.82rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #0b0d0c40;
+  color: #0b0d0c;
   font-weight: 700;
-  text-underline-offset: 4px;
+  text-align: left;
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  background: #0b0d0c;
+  color: var(--acid);
+}
+
+.social-links span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.lab {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+@media (max-width: 920px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.life {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: #121a10;
+}
+
+.life canvas {
+  width: 100%;
+  height: 300px;
+  flex: 1 0 300px;
+  cursor: crosshair;
+}
+
+.life-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.life-bar p {
+  margin-right: auto;
+  color: #b9bab3;
+  font-size: 0.9rem;
+}
+
+.life-bar button {
+  min-width: 76px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.life-bar button:hover {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+
+.lab-list {
+  display: grid;
+  border: 1px solid var(--line);
+  list-style: none;
+}
+
+.lab-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.lab-list a {
+  display: grid;
+  height: 100%;
+  align-content: center;
+  gap: 0.3rem;
+  padding: 1.1rem 1.4rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lab-list a:hover {
+  background: rgba(200, 255, 71, 0.06);
+}
+
+.lab-list strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+}
+
+.lab-list a:hover strong {
+  color: var(--acid);
+}
+
+.lab-list span {
+  color: #b9bab3;
+  font-size: 0.92rem;
+}
+
+.work-note a,
+.case-limit a {
+  color: var(--acid);
 }
 
 .site-footer {
@@ -3511,7 +3627,6 @@ html.pdf-export .reveal {
   }
 
   :not(p) > .text-link,
-  .social-links a,
   .resume-contact-inline a,
   .resume-contact a,
   .resume-product-grid a {

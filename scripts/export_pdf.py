@@ -83,7 +83,7 @@ def main():
     email = next(a.attrs['href'][7:] for a in contacts.all('a') if a.attrs.get('href','').startswith('mailto:'))
     add(f'{clean(contacts.one("span","resume-contact-value").text())} | {clean(email)} | Remote, EU (CET)')
     urls = {li.one('span').text(): li.one('a').attrs['href'] for li in contacts.all('li') if li.all('a')}
-    add(' | '.join(link(urls[label]) for label in ['Portfolio','GitHub','LinkedIn']),'small')
+    add(' | '.join(link(urls[label]) for label in ['Portfolio','GitHub','LinkedIn','Devpost']),'small')
     heading('Profile')
     add(clean(sections['Profile'].one('p').text()))
     heading('Technical skills')
