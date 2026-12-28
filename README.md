@@ -25,9 +25,9 @@
 <a href="https://open-docent.open-docent.workers.dev"><img src="./assets/readme/btn-visit.webp" height="40" alt="Visit Open Docent" /></a>
 <a href="https://github.com/Alexdim06/open-docent"><img src="./assets/readme/btn-code.webp" height="40" alt="Open Docent code" /></a>
 
-<a href="https://youtu.be/yYtdUGZ8NPg"><picture><source media="(max-width: 600px)" srcset="./assets/readme/room-m.webp"><img src="./assets/readme/room.webp" width="100%" alt="Strange Room. A memory palace for PICO headsets, with odd 3D objects that help you remember. Kotlin and the PICO Spatial SDK." /></picture></a>
+<a href="https://youtu.be/rOmB5DLmxag"><picture><source media="(max-width: 600px)" srcset="./assets/readme/room-m.webp"><img src="./assets/readme/room.webp" width="100%" alt="Strange Room. A memory palace for PICO headsets, with odd 3D objects that help you remember. Kotlin and the PICO Spatial SDK." /></picture></a>
 
-<a href="https://youtu.be/yYtdUGZ8NPg"><img src="./assets/readme/btn-film.webp" height="40" alt="Watch the Strange Room film" /></a>
+<a href="https://youtu.be/rOmB5DLmxag"><img src="./assets/readme/btn-film.webp" height="40" alt="Watch the Strange Room film" /></a>
 <a href="https://github.com/Alexdim06/loci-pico"><img src="./assets/readme/btn-code.webp" height="40" alt="Strange Room code" /></a>
 
 ### More products
